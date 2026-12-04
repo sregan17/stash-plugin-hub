@@ -1,0 +1,26 @@
+(function(){
+'use strict';
+function start(attempt){
+ var api=window.PluginApi;
+ if(!api||!api.React||!api.register){if((attempt||0)<50)setTimeout(function(){start((attempt||0)+1);},200);return;}
+ var R=api.React,h=R.createElement,Router=api.libraries.ReactRouterDOM,B=api.libraries.Bootstrap,ROUTE='/plugins/stash-plugin-hub/face-to-cover',STORE='sph-face-to-cover-state';
+ function gql(query,variables){return fetch('/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:query,variables:variables||{}})}).then(function(r){if(!r.ok)throw new Error('GraphQL HTTP '+r.status);return r.json();}).then(function(p){if(p.errors&&p.errors.length)throw new Error(p.errors.map(function(e){return e.message;}).join('; '));return p.data||{};});}
+ function load(){try{return JSON.parse(localStorage.getItem(STORE)||'{}');}catch(e){return{};}}
+ function save(v){localStorage.setItem(STORE,JSON.stringify(v));}
+ function Page(){
+  var old=load(),acceptance=R.useState(Number(old.acceptance)||85),threads=R.useState(Number(old.threads)||8),include=R.useState(!!old.include_existing),job=R.useState(old.job||''),status=R.useState(old.status||'Ready. Choose Preview or Apply.'),history=R.useState(old.history||[]),busy=R.useState(false);
+  function persist(extra){var value={acceptance:acceptance[0],threads:threads[0],include_existing:include[0],job:job[0],status:status[0],history:history[0]};Object.assign(value,extra||{});save(value);}
+  R.useEffect(function(){persist();},[acceptance[0],threads[0],include[0],job[0],status[0],history[0]]);
+  async function run(mode){if(busy[0])return;busy[1](true);var label=mode==='preview'?'Preview':mode==='apply'?'Apply':'Undo';status[1]('Starting '+label+'...');try{var q='mutation($plugin:String!,$args:Map!){runPluginTask(plugin_id:$plugin,args_map:$args)}';var d=await gql(q,{plugin:'StashPluginHub',args:{mode:mode,acceptance:Number(acceptance[0]),threads:Number(threads[0]),include_existing:!!include[0]}});var id=String(d.runPluginTask||'');job[1](id);status[1](label+' started. Job '+id+' remains recorded here after refresh.');history[1](function(x){return[{time:new Date().toLocaleString(),mode:label,job:id,state:'Started'}].concat(x).slice(0,50);});}catch(e){status[1](label+' failed to start: '+e.message);history[1](function(x){return[{time:new Date().toLocaleString(),mode:label,job:'',state:'Failed: '+e.message}].concat(x).slice(0,50);});}finally{busy[1](false);}}
+  function clear(){job[1]('');status[1]('Ready. Choose Preview or Apply.');}
+  return h('main',{className:'sph-page'},
+   h('div',{className:'sph-header'},h('div',null,h('h2',{className:'sph-title'},'Face To Cover'),h('div',{className:'sph-muted'},'Persistent cover controls inside Stash Plugin Hub')),h('div',{className:'sph-toolbar'},h(Router.NavLink,{to:'/plugins/stash-plugin-hub'},h(B.Button,{variant:'secondary'},'PERFORMERS')),h(Router.NavLink,{to:'/plugins/stash-plugin-hub/tools'},h(B.Button,{variant:'secondary'},'AUDIT TOOLS')))),
+   h('section',{className:'sph-card'},h('div',{className:'sph-toolbar'},h('label',{className:'sph-grow'},'Face acceptance: '+acceptance[0]+'%',h('input',{type:'range',min:0,max:100,value:acceptance[0],disabled:busy[0],onChange:function(e){acceptance[1](Number(e.target.value));},style:{width:'100%'}})),h('label',null,'Worker threads ',h('select',{className:'form-control',value:threads[0],disabled:busy[0],onChange:function(e){threads[1](Number(e.target.value));}},[1,2,4,6,8,12,16,24,32].map(function(n){return h('option',{key:n,value:n},n);}))),h('label',null,h('input',{type:'checkbox',checked:include[0],disabled:busy[0],onChange:function(e){include[1](e.target.checked);}}),' Include and replace existing cover.jpg'))),
+   h('section',{className:'sph-card'},h('div',{className:'sph-toolbar'},h(B.Button,{variant:'info',disabled:busy[0],onClick:function(){run('preview');}},'PREVIEW'),h(B.Button,{variant:'primary',disabled:busy[0],onClick:function(){run('apply');}},'APPLY'),h(B.Button,{variant:'warning',disabled:busy[0],onClick:function(){run('undo');}},'UNDO LAST RUN'),h(B.Button,{variant:'secondary',disabled:busy[0],onClick:clear},'CLEAR STATUS')),h('div',{className:'sph-status','aria-live':'polite'},status[0]),job[0]?h('div',{className:'sph-job'},h('strong',null,'Current job: '),job[0],h('div',{className:'sph-muted'},'This job reference is stored locally and will not disappear when this page refreshes.')):null),
+   h('section',{className:'sph-card'},h('strong',null,'Run history'),history[0].length?h('div',{className:'sph-table-wrap',style:{maxHeight:'280px'}},h('table',{className:'sph-table'},h('thead',null,h('tr',null,h('th',null,'Time'),h('th',null,'Action'),h('th',null,'Job'),h('th',null,'State'))),h('tbody',null,history[0].map(function(x,i){return h('tr',{key:i},h('td',null,x.time),h('td',null,x.mode),h('td',null,x.job||'—'),h('td',null,x.state));})))):h('div',{className:'sph-muted'},'No runs recorded yet.')));
+ }
+ api.register.route(ROUTE,Page);
+ api.patch.before('MainNavBar.UtilityItems',function(props){return[{children:h(R.Fragment,null,props.children,h(Router.NavLink,{className:'nav-utility',exact:true,to:ROUTE,title:'Face To Cover'},h(B.Button,{className:'minimal d-flex align-items-center h-100',title:'Face To Cover','aria-label':'Open Face To Cover'},'🖼')))}];});
+}
+start(0);
+})();

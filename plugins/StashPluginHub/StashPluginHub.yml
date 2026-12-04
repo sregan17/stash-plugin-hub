@@ -1,6 +1,6 @@
 name: Stash Plugin Hub
-description: Creates performers, adds verified profile URLs, audits metadata, and includes Face To Cover library cover tools.
-version: 4.1.0
+description: Creates performers, adds verified profile URLs, audits metadata, and includes persistent Face To Cover controls.
+version: 5.0.0
 url: https://<scrubbed-url-domain>/sregan17/stash-plugin-hub
 exec:
   - python3
@@ -30,5 +30,6 @@ ui:
   javascript:
     - StashPluginHub.js
     - StashPluginHubTools.js
+    - StashPluginHubFaceToCover.js
   css:
     - StashPluginHub.css
