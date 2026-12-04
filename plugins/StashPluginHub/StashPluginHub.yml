@@ -1,0 +1,9 @@
+name: Stash Plugin Hub
+description: Central browser diagnostics and activity logs for Stash plugins.
+version: 1.0.0
+url: https://<scrubbed-url-domain>/sregan17/stash-plugin-hub
+ui:
+  javascript:
+    - StashPluginHub.js
+  css:
+    - StashPluginHub.css
