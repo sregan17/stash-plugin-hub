@@ -1,0 +1,38 @@
+name: Add Reddit metadata support
+
+on:
+  push:
+    paths:
+      - '.github/workflows/add-reddit-metadata.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add Reddit metadata URL type
+        shell: python
+        run: |
+          from pathlib import Path
+          path = Path('plugins/StashPluginHub/StashPluginHub.js')
+          text = path.read_text(encoding='utf-8')
+          old_types = "manyvids:{label:'ManyVids',example:'ManyVids profile URL',match:/manyvids\\.com\\/Profile\\//i}};"
+          new_types = "manyvids:{label:'ManyVids',example:'ManyVids profile URL',match:/manyvids\\.com\\/Profile\\//i},reddit:{label:'Reddit',example:'Reddit user profile URL: reddit.com/user/username',match:/(?:www\\.)?reddit\\.com\\/(?:user|u)\\/[^/?#]+/i}};"
+          old_enabled = "enabledSources=R.useState({gevi:true,iafd:true,manyvids:true})"
+          new_enabled = "enabledSources=R.useState({gevi:true,iafd:true,manyvids:true,reddit:true})"
+          if "reddit:{label:'Reddit'" not in text:
+              if old_types not in text or old_enabled not in text:
+                  raise SystemExit('Expected source patterns were not found; no file was changed.')
+              text = text.replace(old_types, new_types, 1).replace(old_enabled, new_enabled, 1)
+              path.write_text(text, encoding='utf-8')
+      - name: Commit update
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add plugins/StashPluginHub/StashPluginHub.js
+          git commit -m "Add Reddit performer metadata URL support"
+          git push
