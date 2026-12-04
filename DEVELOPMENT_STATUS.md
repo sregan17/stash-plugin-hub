@@ -4,20 +4,23 @@ Last updated: 4 December 2026
 
 ## Current release
 
-Version 5.1.0 fixes the confirmed Face To Cover task-submission failure observed in the installed Stash UI.
+Version 5.1.0 remains the latest implemented version. No new application code is represented as complete by this planning change.
 
-## Confirmed runtime evidence
+## Approved product direction
 
-- The persistent Face To Cover route rendered successfully.
-- Controls and local run history rendered successfully.
-- Preview submission failed before job creation with `GraphQL HTTP 400` on 4 December 2026.
-- The history correctly retained the failed submission after refresh.
+- Exactly one permanent Stash Plugin Hub control screen.
+- Secondary pages may open from that dashboard.
+- The complete requested roadmap is recorded in `MASTER_FEATURE_CHECKLIST.md`.
+- Release sequencing is recorded in `RELEASE_PLAN.md`.
+- Facial attribute governance is recorded in `FACIAL_ATTRIBUTE_APPROVAL_RULES.md`.
 
-## Root cause and correction
+## Current planning milestone
 
-The 5.0.0 UI declared `$args` as `Map!` and supplied a JavaScript object. Stash's plugin GraphQL schema defines task arguments as `PluginArgInput` records containing typed `PluginValueInput` values. Version 5.1.0 now sends `[PluginArgInput!]`, uses `ID!` for the plugin identifier, and reports the GraphQL response body on failure.
+- Requirements captured: 100% of the feature list supplied through 4 December 2026.
+- Application implementation of the new master roadmap: 0%.
+- Documentation/planning deliverables for this milestone: 100%.
 
-## Implemented
+## Implemented in version 5.1.0
 
 - Performer folder scanning and creation.
 - Exact performer-name and alias matching.
@@ -29,7 +32,6 @@ The 5.0.0 UI declared `$args` as `Map!` and supplied a JavaScript object. Stash'
 - Persistent Face To Cover UI route, settings, job reference, and local history.
 - Correct typed GraphQL task-argument encoding.
 - GitHub Pages packaging and deployment workflow.
-- Root README, packaged README, changelog, user manual, development status, and tracked remaining-work issue.
 
 ## Partially implemented
 
@@ -40,37 +42,26 @@ The 5.0.0 UI declared `$args` as `Map!` and supplied a JavaScript object. Stash'
 - Authoritative server-side run history.
 - Audit repair and merge actions.
 
-## Not implemented
+## Not implemented from the new roadmap
 
-- Full-field performer enrichment and image approval.
-- Duplicate merge workflow.
-- URL reachability checks.
-- Dynamic controls for every compatible scraper.
-- Bulk performer editor.
-- Automated unit, integration, browser, and live-container tests.
+- Single-screen consolidation.
+- Central job, approval, recovery, and logging services.
+- Facial visual-attribute proposal and approval workflow.
+- Full verbose log UI/export/rotation requirements.
+- Filesystem reconciliation and integrity tools.
+- Physical folder merge and ORGANISER integration.
+- KEEPER folder/media workflow.
+- FFmpeg conversion integration and complete GPU support.
+- Remaining checklist items in `MASTER_FEATURE_CHECKLIST.md`.
 
-## Required validation for 5.1.0
+## Next implementation target
 
-- Confirm the deployed index exposes 5.1.0 and its new checksum.
-- Update and reload the plugin in Stash.
-- Confirm Preview returns a job ID rather than HTTP 400.
-- Confirm Preview performs no writes.
-- Confirm dependency failures show actionable details.
-- Confirm Apply, stop/recovery, and Undo on a controlled test library.
+Release 1 from `RELEASE_PLAN.md`: unified control surface and safety foundation. It must preserve existing features while removing duplicate permanent app sections.
 
 ## Release gate
 
-The Face To Cover integration is not complete until Preview, Apply, Stop/Resume, and Undo pass against the installed Stash environment with recorded evidence.
+No version is complete until its approved checklist passes syntax, import, startup, UI, callback, deferred-worker, GraphQL, filesystem, database, stop/resume, undo, packaging, regression, and live-environment validation with documented evidence.
 
 ## Documentation standard
 
-Every meaningful change must update, as applicable:
-
-- Root README.
-- Packaged plugin README.
-- User manual.
-- Changelog with what, why, and how.
-- Development status with implemented, partial, missing, and tested work.
-- Troubleshooting and known limitations.
-- GitHub issue or roadmap item for remaining work.
-- Validation results and release evidence.
+Every meaningful change must update README, packaged README, user manual, architecture, changelog, development status, troubleshooting, limitations, validation evidence, remaining-work issues, implemented/partial/unimplemented/tested lists, and exact completion percentage.
