@@ -2,6 +2,29 @@
 
 All notable user-visible changes to Stash Plugin Hub are recorded here.
 
+## 5.1.0
+
+### Fixed
+
+- Fixed Face To Cover Preview, Apply, and Undo failing with `GraphQL HTTP 400`.
+- Changed `runPluginTask` variables from an invalid generic `Map` to `[PluginArgInput!]`.
+- Encoded each argument using Stash's typed `PluginValueInput` fields: `str`, `i`, and `b`.
+- Changed the plugin ID variable to `ID!`.
+- Added GraphQL response-body reporting for actionable failures.
+
+### Why
+
+Stash's GraphQL schema represents plugin task arguments as a list of keyed typed inputs, not an arbitrary JSON object variable. The previous request was rejected before a job could be created.
+
+### How
+
+The persistent UI now converts mode, acceptance, threads, and existing-cover settings into `PluginArgInput` records before calling `runPluginTask`.
+
+### Documentation
+
+- Added a full `USER_MANUAL.md` covering installation, operation, safety, troubleshooting, limitations, and the GraphQL 400 correction.
+- Updated development status and issue tracking with the observed runtime failure and correction.
+
 ## 5.0.0
 
 ### Added
@@ -32,10 +55,6 @@ The UI submits Stash `runPluginTask` GraphQL mutations to the existing Python ra
 
 - Incremented the manifest version and changed the description to force a visible source refresh and package rebuild.
 
-### Why
-
-The installed plugin was not showing the Face To Cover integration after an update.
-
 ## 4.0.0
 
 ### Added
@@ -45,39 +64,21 @@ The installed plugin was not showing the Face To Cover integration after an upda
 - Added recursive configured-library scanning.
 - Added OpenCV face detection, selectable acceptance level, concurrent processing, safe cover backup, resume data, and undo data.
 
-### Why
-
-Face To Cover needed to become part of Stash Plugin Hub rather than remain a separate desktop application.
-
-### How
-
-Stash invokes `face_to_cover.py` through the raw external-plugin interface. The script reads task arguments from standard input and returns task output as JSON.
-
 ## 3.0.0
 
 ### Added
 
-- Metadata completeness audit.
-- Duplicate performer detection.
-- URL audit.
-- Missing external-ID audit.
+- Metadata completeness, duplicate, URL, and external-ID audits.
 - Search, selection, CSV export, and JSON export.
-- Dedicated audit tools page.
 
 ## 2.0.0
 
 ### Added
 
-- Performer creation from first-level library folders.
-- Exact name and alias matching.
-- GEVI, IAFD, and ManyVids URL enrichment.
-- Reddit profile URL support.
-- Concurrent processing.
-- Safe stop control.
-- Database backup request before writes.
+- Performer creation, metadata URLs, concurrent processing, safe stop, and database backup request.
 
 ## 1.0.0
 
 ### Added
 
-- Initial Stash Plugin Hub repository, UI package, build workflow, and GitHub Pages source deployment.
+- Initial repository, UI package, build workflow, and GitHub Pages deployment.
