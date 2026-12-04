@@ -1,7 +1,31 @@
 name: Stash Plugin Hub
-description: Creates performers from library folders, adds verified profile URLs, and provides performer audit and maintenance tools.
-version: 3.0.0
+description: Creates performers, adds verified profile URLs, audits metadata, and manages face-selected library cover images.
+version: 4.0.0
 url: https://<scrubbed-url-domain>/sregan17/stash-plugin-hub
+exec:
+  - python3
+  - "{pluginDir}/face_to_cover.py"
+interface: raw
+errLog: info
+tasks:
+  - name: Face To Cover - Preview
+    description: Recursively inspect Stash library folders and report face-selected cover changes without modifying files.
+    defaultArgs:
+      mode: preview
+      acceptance: 85
+      threads: 8
+      include_existing: false
+  - name: Face To Cover - Apply
+    description: Recursively create cover.jpg from the first accepted face image. Existing covers are preserved unless include_existing is enabled.
+    defaultArgs:
+      mode: apply
+      acceptance: 85
+      threads: 8
+      include_existing: false
+  - name: Face To Cover - Undo Last Run
+    description: Restore every cover image changed by the most recent apply run.
+    defaultArgs:
+      mode: undo
 ui:
   javascript:
     - StashPluginHub.js
