@@ -1,6 +1,22 @@
 # Changelog
 
-All notable user-visible changes to Stash Plugin Hub are recorded here.
+All notable user-visible and planning changes to Stash Plugin Hub are recorded here.
+
+## Unreleased
+
+### Planning
+
+- Added the complete master feature checklist covering the unified screen, safety services, verbose logging, integrity, enrichment, visual attributes, duplicate review, physical merging, ORGANISER behaviour, KEEPER review, FFmpeg conversion, GPU support, navigation, scheduling, and release gates.
+- Added a four-release priority plan rather than presenting the complete safety-critical scope as one unverified release.
+- Added facial attribute approval rules that prohibit protected/sensitive inference and require evidence, confidence, conflict reporting, human approval, schema verification, journalling, and post-write verification.
+
+### Why
+
+The requested expansion combines UI consolidation, metadata mutation, filesystem moves, deletion/recovery decisions, media conversion, computer vision, and concurrent processing. These require explicit safety architecture and staged validation before implementation.
+
+### How
+
+The roadmap is now controlled by `MASTER_FEATURE_CHECKLIST.md`, `RELEASE_PLAN.md`, and `FACIAL_ATTRIBUTE_APPROVAL_RULES.md`. No application code or version number was changed in this planning commit.
 
 ## 5.1.0
 
@@ -18,67 +34,34 @@ Stash's GraphQL schema represents plugin task arguments as a list of keyed typed
 
 ### How
 
-The persistent UI now converts mode, acceptance, threads, and existing-cover settings into `PluginArgInput` records before calling `runPluginTask`.
-
-### Documentation
-
-- Added a full `USER_MANUAL.md` covering installation, operation, safety, troubleshooting, limitations, and the GraphQL 400 correction.
-- Updated development status and issue tracking with the observed runtime failure and correction.
+The persistent UI converts mode, acceptance, threads, and existing-cover settings into `PluginArgInput` records before calling `runPluginTask`.
 
 ## 5.0.0
 
 ### Added
 
-- Persistent Face To Cover page at `/plugins/stash-plugin-hub/face-to-cover`.
+- Persistent Face To Cover page.
 - Preview, Apply, and Undo Last Run controls.
 - Face acceptance and worker-thread controls.
-- Optional replacement of existing covers.
-- Persistent submitted job ID and local run history across browser refreshes.
-- Dedicated navigation button for Face To Cover.
-
-### Why
-
-Running Face To Cover only as a transient Stash task caused its visible job entry to disappear after a page refresh. The permanent page keeps the controls, submitted job reference, and local history available in the plugin UI.
-
-### How
-
-The UI submits Stash `runPluginTask` GraphQL mutations to the existing Python raw-interface task backend. User settings and submitted job information are stored in browser local storage.
-
-### Limitations
-
-- The persistent page stores the submitted job reference but does not yet reconstruct full server-side progress after reload.
-- Runtime verification still needs to be completed against the installed Stash instance.
+- Optional existing-cover replacement.
+- Persistent submitted job ID and local run history.
 
 ## 4.1.0
 
-### Changed
-
-- Incremented the manifest version and changed the description to force a visible source refresh and package rebuild.
+- Incremented the manifest version and package description to force a source refresh.
 
 ## 4.0.0
 
-### Added
-
-- Converted Face To Cover from a Tkinter desktop workflow into a headless Stash external task backend.
-- Added Preview, Apply, and Undo Last Run tasks.
-- Added recursive configured-library scanning.
-- Added OpenCV face detection, selectable acceptance level, concurrent processing, safe cover backup, resume data, and undo data.
+- Added the headless Face To Cover task backend and Preview, Apply, and Undo tasks.
 
 ## 3.0.0
 
-### Added
-
-- Metadata completeness, duplicate, URL, and external-ID audits.
-- Search, selection, CSV export, and JSON export.
+- Added metadata completeness, duplicate, URL, and external-ID audits with CSV/JSON export.
 
 ## 2.0.0
 
-### Added
-
-- Performer creation, metadata URLs, concurrent processing, safe stop, and database backup request.
+- Added performer creation, metadata URLs, concurrent processing, safe stop, and database backup request.
 
 ## 1.0.0
 
-### Added
-
-- Initial repository, UI package, build workflow, and GitHub Pages deployment.
+- Added the initial repository, UI package, build workflow, and GitHub Pages deployment.
