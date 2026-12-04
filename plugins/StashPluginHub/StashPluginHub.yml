@@ -1,9 +1,10 @@
 name: Stash Plugin Hub
-description: Creates missing performers from first-level library folders and adds verified profile URLs using installed performer scrapers.
-version: 2.0.0
+description: Creates performers from library folders, adds verified profile URLs, and provides performer audit and maintenance tools.
+version: 3.0.0
 url: https://<scrubbed-url-domain>/sregan17/stash-plugin-hub
 ui:
   javascript:
     - StashPluginHub.js
+    - StashPluginHubTools.js
   css:
     - StashPluginHub.css
