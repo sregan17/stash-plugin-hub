@@ -1,6 +1,6 @@
 name: Stash Plugin Hub
-description: Central browser diagnostics and activity logs for Stash plugins.
-version: 1.0.0
+description: Creates missing performers from first-level library folders and adds verified profile URLs using installed performer scrapers.
+version: 2.0.0
 url: https://<scrubbed-url-domain>/sregan17/stash-plugin-hub
 ui:
   javascript:
